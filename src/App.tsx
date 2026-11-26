@@ -1,9 +1,9 @@
-import { Routes, Route, Navigate, Outlet } from 'react-router-dom'
-import { AuthProvider } from '@cnxt/AuthContext'
-import { DataProvider } from '@cnxt/DataContext'
-import { PageContainer } from '@styledComponents/PageContaner'
-import { lazy } from 'react'
-import { MainLayout } from '@styledComponents/MainLayout'
+import { AuthProvider } from '@cnxt/AuthContext';
+import { DataProvider } from '@cnxt/DataContext';
+import { MainLayout } from '@styledComponents/MainLayout';
+import { PageContainer } from '@styledComponents/PageContaner';
+import { lazy } from 'react';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
 const Login = lazy(() => import('@pages/Login'));
 const Home = lazy(() => import('@pages/Home'));
@@ -16,7 +16,7 @@ const Reimburse = lazy(() => import('@pages/Reimburse'));
  * ログイン状態をチェックし、未認証なら /login へリダイレクトするガードコンポーネント
  */
 const ProtectedRoute = () => {
-  const isAuthenticated = !!localStorage.getItem('id_token');
+  const isAuthenticated = !!localStorage.getItem('idToken');
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
@@ -57,7 +57,7 @@ function App() {
         </Routes>
       </AuthProvider>
     </PageContainer>
-  )
+  );
 }
 
 export default App;

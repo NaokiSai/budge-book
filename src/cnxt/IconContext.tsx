@@ -4,13 +4,13 @@ import { getAllImages } from './../service/DataService'; // まとめて取得�
 interface IconContextType {
   icons: Record<string, string>;
   loading: boolean;
-  clearIconCache: () => void; // キャッシュクリア用（セッション切れ・ログアウト時などに使用可能）
+  // clearIconCache: () => void; // キャッシュクリア用（セッション切れ・ログアウト時などに使用可能）
 }
 
-const IconContext = createContext<IconContextType>({ 
-  icons: {}, 
+const IconContext = createContext<IconContextType>({
+  icons: {},
   loading: true,
-  clearIconCache: () => {}
+  // clearIconCache: () => {},
 });
 
 // ローカルストレージ用のキー
@@ -56,19 +56,15 @@ export const IconProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     loadIcons();
-  }, []);
+  }, [icons]);
 
   // 3. セッション切れやログアウト時にキャッシュを強制クリアする関数
-  const clearIconCache = () => {
-    setIcons({});
-    localStorage.removeItem(ICON_CACHE_STORAGE_KEY);
-  };
+  // const clearIconCache = () => {
+  //   setIcons({});
+  //   localStorage.removeItem(ICON_CACHE_STORAGE_KEY);
+  // };
 
-  return (
-    <IconContext.Provider value={{ icons, loading, clearIconCache }}>
-      {children}
-    </IconContext.Provider>
-  );
+  return <IconContext.Provider value={{ icons, loading }}>{children}</IconContext.Provider>;
 };
 
 // 簡単に呼び出すためのカスタムHook

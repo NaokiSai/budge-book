@@ -1,8 +1,15 @@
-import React, { createContext, useState, useContext, type ReactNode, useEffect, useRef } from 'react';
+import { getData, PostEditData, PostRemoveData, PostUpdateData } from '@service/DataService';
 import type { DataEntry } from '@type/type';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
-import { getData, PostEditData, PostRemoveData, PostUpdateData } from '@service/DataService';
+import React, {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 // 1. コンテキストで扱うデータの型を定義
 interface DataContextType {
@@ -50,18 +57,22 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
       setLoadingCtx(true);
       try {
         const response = await getData(targetMonth);
-        console.log('uuu')
+        console.log('uuu');
         // タイムアウト（HTTP 419など）のハンドリング
         if (response?.status === 'error' && response.httpCode === 419) {
           setOpenTimeoutDialog(true);
           return;
         }
 
-        if (response !== null && response.data !== undefined && response.data.period === targetMonth) {
+        if (
+          response !== null &&
+          response.data !== undefined &&
+          response.data.period === targetMonth
+        ) {
           // 取得したエントリーをコンテキストのキャッシュに保存
           setDataCtx(response.data.entries);
         }
-      } catch (error) {
+      } catch (_error) {
         // エラーハンドリング
       } finally {
         setLoadingCtx(false);
@@ -69,7 +80,6 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
     };
 
     fetchMonthData(monthStr);
-
   }, [selectedMonthCtx]);
 
   // データ削除のインターフェース
@@ -79,7 +89,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
       const targetEntry = dataCtx.find((item) => item.id === id);
 
       if (!targetEntry) {
-        console.error("削除対象のデータが見つかりませんでした:", id);
+        console.error('削除対象のデータが見つかりませんでした:', id);
         return false;
       }
 
@@ -97,7 +107,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
 
       return false;
     } catch (error) {
-      console.error("データの削除に失敗しました:", error);
+      console.error('データの削除に失敗しました:', error);
       return false;
     } finally {
       setLoadingCtx(false);
@@ -110,7 +120,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
     try {
       const response = await PostEditData(JSON.stringify(payload));
 
-      if (response?.status === "error" && response.httpCode === 419) {
+      if (response?.status === 'error' && response.httpCode === 419) {
         setOpenTimeoutDialog(true);
         return false;
       }
@@ -121,7 +131,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
       }
       return false;
     } catch (error) {
-      console.error("追加失敗:", error);
+      console.error('追加失敗:', error);
       return false;
     } finally {
       setLoadingCtx(false);
@@ -134,20 +144,18 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
     try {
       const response = await PostUpdateData(JSON.stringify(payload));
 
-      if (response?.status === "error" && response.httpCode === 419) {
+      if (response?.status === 'error' && response.httpCode === 419) {
         setOpenTimeoutDialog(true);
         return false;
       }
 
       if (response?.status === 'success') {
-        setDataCtx((prevData) =>
-          prevData.map((item) => (item.id === payload.id ? payload : item))
-        );
+        setDataCtx((prevData) => prevData.map((item) => (item.id === payload.id ? payload : item)));
         return true;
       }
       return false;
     } catch (error) {
-      console.error("更新失敗:", error);
+      console.error('更新失敗:', error);
       return false;
     } finally {
       setLoadingCtx(false);
@@ -180,7 +188,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
         handleDeleteData,
         handleAddData,
         handleUpdateData,
-        resetContext
+        resetContext,
       }}
     >
       {children}

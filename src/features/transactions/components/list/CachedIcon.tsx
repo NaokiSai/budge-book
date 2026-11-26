@@ -1,6 +1,6 @@
-import React from 'react';
 import { useIconCache } from '@cnxt/IconContext';
-import { Skeleton } from '@mui/material';
+import Skeleton from '@mui/material/Skeleton';
+import React from 'react';
 
 interface CachedIconProps {
   fileName: string; // 例: "food.png" や "nodata.png"

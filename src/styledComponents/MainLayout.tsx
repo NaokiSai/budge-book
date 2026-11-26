@@ -1,9 +1,9 @@
+import { useData } from '@cnxt/DataContext';
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import { MenuAppBar } from './MenuAppBar';
 import { BottomNavigation } from './BottomNavigation';
+import { MenuAppBar } from './MenuAppBar';
 import { TimeoutDialog } from './TimeoutDialog';
-import { useData } from '@cnxt/DataContext';
 
 export const MainLayout = () => {
   const { loadingCtx, openTimeoutDialog, setOpenTimeoutDialog, resetContext } = useData();
@@ -12,11 +12,11 @@ export const MainLayout = () => {
     <React.Fragment>
       <MenuAppBar />
       {/* 子ルート（Home, Analytics, Addなど）がここに描画される */}
-      <Outlet /> 
+      <Outlet />
       <BottomNavigation loadingCtx={loadingCtx} />
-      <TimeoutDialog 
-        open={openTimeoutDialog} 
-        onClose={() => setOpenTimeoutDialog(false)} 
+      <TimeoutDialog
+        open={openTimeoutDialog}
+        onClose={() => setOpenTimeoutDialog(false)}
         resetContext={resetContext}
       />
     </React.Fragment>

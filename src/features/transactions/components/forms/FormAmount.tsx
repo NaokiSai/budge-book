@@ -1,14 +1,14 @@
-import { StyledTypography } from "./StyledTypography"
-import { StyledStack } from "./StyledStack"
-import { StyledTextField } from "./StyledTextField"
+import { StyledStack } from './StyledStack';
+import { StyledTextField } from './StyledTextField';
+import { StyledTypography } from './StyledTypography';
 
 type FormAmountProps = {
-  amount: string | number
-  setAmount: (d: string | number) => void
-}
+  amount: string | number;
+  setAmount: (d: string | number) => void;
+};
 
 export const FormAmount = (props: FormAmountProps) => {
-  const { amount, setAmount } = props
+  const { amount, setAmount } = props;
 
   return (
     <StyledStack>
@@ -22,7 +22,8 @@ export const FormAmount = (props: FormAmountProps) => {
             pattern: '[0-9]*',
           },
         }}
-        placeholder='数字のみ入力可能' />
+        placeholder="数字のみ入力可能"
+      />
     </StyledStack>
-  )
-}
+  );
+};

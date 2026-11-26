@@ -1,17 +1,20 @@
-import { Box, Drawer, Stack, Typography } from "@mui/material"
+import { BudgeList, type BudgeListProps } from '@features/transactions/components/BudgeList';
+import Box from '@mui/material/Box';
+import Drawer from '@mui/material/Drawer';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { BASE_COLOR } from '@src/constants/color';
+import type { CategoryGroup } from '@src/type/type';
 import { Button } from '@styledComponents/Button';
-import { BudgeList, type BudgeListProps } from "@features/transactions/components/BudgeList";
-import { TotalAmount } from "@styledComponents/TotalAmount";
-import type { CategoryGroup } from "@src/type/type";
+import { TotalAmount } from '@styledComponents/TotalAmount';
 
 type BudgeCategoryGroupListProps = Omit<BudgeListProps, 'entries'> & {
-  categoryGroups: CategoryGroup
-  onClose: () => void
-  isOpen: boolean
-}
+  categoryGroups: CategoryGroup;
+  onClose: () => void;
+  isOpen: boolean;
+};
 
 export const BudgeCategoryGroupList = (props: BudgeCategoryGroupListProps) => {
-
   const {
     isLoading,
     isOpen,
@@ -20,35 +23,34 @@ export const BudgeCategoryGroupList = (props: BudgeCategoryGroupListProps) => {
     setSelectedDate,
     onClose,
     onDelete,
-    onUpdate
-  } = props
+    onUpdate,
+  } = props;
 
   return (
     <Drawer
-      variant='persistent'
+      variant="persistent"
       anchor="right"
       open={isOpen}
       slotProps={{
         paper: {
           sx: {
             position: 'absolute', // 親のBoxに対して絶対配置
-            height: '100%',        // 親の高さに合わせる
+            height: '100%', // 親の高さに合わせる
             width: '100vw',
-            zIndex: 0
-          }
-        }
-      }
-      }
+            zIndex: 0,
+          },
+        },
+      }}
     >
-      <Box
-        sx={{ width: '100%', pt: 2 }}
-        role="presentation"
-      >
-        <Stack direction='row' sx={{ mb: 2, mx: 2 }}>
+      <Box sx={{ width: '100%', pt: 2 }} role="presentation">
+        <Stack direction="row" sx={{ mb: 2, mx: 2 }}>
           <Typography variant="h6" gutterBottom sx={{ ml: 0 }}>
             {categoryGroups.chartData.label} の内訳
           </Typography>
-          <Button onClick={() => onClose()} sx={{ bgcolor: 'action.disabledBackground', mr: 0, ml: 'auto' }}>
+          <Button
+            onClick={() => onClose()}
+            sx={{ bgcolor: BASE_COLOR.LIGHT_GLAY, mr: 0, ml: 'auto' }}
+          >
             閉じる
           </Button>
         </Stack>
@@ -60,9 +62,10 @@ export const BudgeCategoryGroupList = (props: BudgeCategoryGroupListProps) => {
             selectedDate={selectedDate}
             setSelectedDate={setSelectedDate}
             onUpdate={onUpdate}
-            onDelete={onDelete} />
+            onDelete={onDelete}
+          />
         </Box>
       </Box>
     </Drawer>
-  )
-}
+  );
+};

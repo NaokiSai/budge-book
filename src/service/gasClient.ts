@@ -14,14 +14,19 @@ export type LoginResponse = {
 export type FetchDataResponse = {
   status: 'success' | 'error';
   message: string;
-  data?: { date: string; granularity: 'summary' | 'detail' | 'full'; count: number; entries: DataEntry[] };
+  data?: {
+    date: string;
+    granularity: 'summary' | 'detail' | 'full';
+    count: number;
+    entries: DataEntry[];
+  };
   httpCode: number;
 };
 
 export type SaveDataResponse = {
   status: 'success' | 'error';
   message: string;
-  data?: any;
+  data?: string;
   httpCode: number;
 };
 
@@ -38,7 +43,6 @@ export type FetchAllImagesResponse = {
   data: Record<string, string>;
   httpCode: number;
 };
-
 
 export type GranularityLevel = 'summary' | 'detail' | 'full';
 
@@ -74,7 +78,7 @@ class GASClient {
   public static getInstance(gasUrl?: string): GASClient {
     if (!GASClient.instance) {
       if (!gasUrl) {
-        throw new Error("初回初期化にはURLが必要です。");
+        throw new Error('初回初期化にはURLが必要です。');
       }
       GASClient.instance = new GASClient(gasUrl);
     }
@@ -92,15 +96,15 @@ class GASClient {
    * Google OAuth トークンを使用してログイン
    * 指定いただいた安定版 fetch 構成を採用
    */
-  async login(id_token: string): Promise<LoginResponse> {
+  async login(idToken: string): Promise<LoginResponse> {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'login');
-      url.searchParams.append('id_token', id_token);
+      url.searchParams.append('idToken', idToken);
 
       // 指定いただいた構成でのリクエスト
       const response = await fetch(url.toString(), {
-        method: 'GET',     // GASへの初回アクセスはGETが最も安定
+        method: 'GET', // GASへの初回アクセスはGETが最も安定
         mode: 'cors',
         redirect: 'follow', // 重要：リダイレクトを自動追跡
       });
@@ -120,12 +124,21 @@ class GASClient {
   /**
    * データを取得（キャッシュ対応版）
    */
-  async fetchData(id_token: string, date: string, granularity: GranularityLevel = 'detail', timestamp: number, forceFetch: boolean = false): Promise<FetchDataResponse> {
+  async fetchData(
+    idToken: string,
+    date: string,
+    granularity: GranularityLevel = 'detail',
+    timestamp: number,
+    forceFetch: boolean = false
+  ): Promise<FetchDataResponse> {
     const cacheKey = `${date}_${granularity}`;
 
     // forceFetch が false、かつキャッシュがある場合のみキャッシュを返す
-    if (!forceFetch && this.dataCache.has(cacheKey)) {
-      return this.dataCache.get(cacheKey)!;
+    if (!forceFetch) {
+      const cachedData = this.dataCache.get(cacheKey);
+      if (cachedData !== undefined) {
+        return cachedData;
+      }
     }
 
     // ★ 新しいコントローラーを作成
@@ -135,7 +148,7 @@ class GASClient {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'fetch');
-      url.searchParams.append('id_token', id_token);
+      url.searchParams.append('id_token', idToken);
       url.searchParams.append('date', date);
       url.searchParams.append('granularity', granularity);
       url.searchParams.append('timestamp', timestamp.toString());
@@ -166,11 +179,16 @@ class GASClient {
    * データを保存（データセット）
    * POSTリクエストもリダイレクト追跡を必須とする
    */
-  async PostData(id_token: string, data: any, timestamp: number, option: 'saveUpdate' | 'saveEdit' | 'remove'): Promise<SaveDataResponse> {
+  async postData(
+    idToken: string,
+    data: string,
+    timestamp: number,
+    option: 'saveUpdate' | 'saveEdit' | 'remove'
+  ): Promise<SaveDataResponse> {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', option);
-      url.searchParams.append('id_token', id_token);
+      url.searchParams.append('idToken', idToken);
       url.searchParams.append('timestamp', timestamp.toString());
 
       const response = await fetch(url.toString(), {
@@ -197,11 +215,15 @@ class GASClient {
   /**
    * Googleドライブから画像（Base64）を取得する
    */
-  async fetchImage(id_token: string, targetPath: string, timestamp: number): Promise<FetchImageResponse> {
+  async fetchImage(
+    idToken: string,
+    targetPath: string,
+    timestamp: number
+  ): Promise<FetchImageResponse> {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'image');
-      url.searchParams.append('id_token', id_token);
+      url.searchParams.append('idToken', idToken);
       url.searchParams.append('id', targetPath);
       url.searchParams.append('timestamp', timestamp.toString());
 
@@ -220,18 +242,17 @@ class GASClient {
 
       // Base64データ (data:image/...;base64,...) を含む結果すべてを返す
       return result;
-
     } catch (error) {
       console.error('🔴 画像取得エラー:', error);
       return { status: 'error', message: String(error), data: '', httpCode: 0 };
     }
   }
 
-  async fetchAllImages(id_token: string, timestamp: number): Promise<FetchAllImagesResponse> {
+  async fetchAllImages(idToken: string, timestamp: number): Promise<FetchAllImagesResponse> {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'all-image');
-      url.searchParams.append('id_token', id_token);
+      url.searchParams.append('idToken', idToken);
       url.searchParams.append('timestamp', timestamp.toString());
 
       const response = await fetch(url.toString(), {
@@ -249,13 +270,11 @@ class GASClient {
 
       // Base64データ (data:image/...;base64,...) を含む結果すべてを返す
       return result;
-
     } catch (error) {
       console.error('🔴 画像取得エラー:', error);
       return { status: 'error', message: String(error), data: {}, httpCode: 0 };
     }
   }
 }
-
 
 export default GASClient;

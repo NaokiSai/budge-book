@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import { VitePWA } from "vite-plugin-pwa"
-import tsconfigPaths from 'vite-tsconfig-paths';
+import react from '@vitejs/plugin-react';
 import path from 'path';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import tsconfigPaths from 'vite-tsconfig-paths';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -18,7 +18,7 @@ export default defineConfig({
         name: 'おうち家計簿',
         short_name: 'おうち家計簿',
         start_url: '/budge-book/', // 絶対パスでリポジトリ名を指定
-        scope: '/budge-book/',     // 絶対パスでリポジトリ名を指定
+        scope: '/budge-book/', // 絶対パスでリポジトリ名を指定
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#ffffff',
@@ -27,16 +27,16 @@ export default defineConfig({
           {
             src: 'icon-192.png',
             sizes: '192x192',
-            type: 'image/png'
+            type: 'image/png',
           },
           {
             src: 'icon-512.png',
             sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      }
-    })
+            type: 'image/png',
+          },
+        ],
+      },
+    }),
   ],
   define: {
     // package.jsonのバージョンを環境変数として定義
@@ -60,4 +60,4 @@ export default defineConfig({
       },
     },
   },
-})
+});

@@ -2,15 +2,9 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
-    "lib": [
-      "ES2023",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "esnext",
-    "types": [
-      "vite/client"
-    ],
+    "types": ["vite/client"],
     "skipLibCheck": true,
     /* Strict mode */
     "strict": true,
@@ -35,48 +29,19 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@src/*": [
-        "./src/*"
-      ],
-      "@pages/*": [
-        "./src/pages/*"
-      ],
-      "@pages2/*": [
-        "./src/pages2/*"
-      ],
-      "@components/*": [
-        "./src/components/*"
-      ],
-      "@type/*": [
-        "./src/type/*"
-      ],
-      "@cnxt/*": [
-        "./src/cnxt/*"
-      ],
-      "@styledComponents/*": [
-        "./src/styledComponents/*"
-      ],
-      "@service/*": [
-        "./src/service/*"
-      ],
-      "@assets/*": [
-        "./src/assets/*"
-      ],
-      "@css/*": [
-        "./src/css/*"
-      ],
-      "@features/*": [
-        "./src/features/*"
-      ],
+      "@src/*": ["./src/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@pages2/*": ["./src/pages2/*"],
+      "@components/*": ["./src/components/*"],
+      "@type/*": ["./src/type/*"],
+      "@cnxt/*": ["./src/cnxt/*"],
+      "@styledComponents/*": ["./src/styledComponents/*"],
+      "@service/*": ["./src/service/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@css/*": ["./src/css/*"],
+      "@features/*": ["./src/features/*"]
     }
   },
-  "include": [
-    "src"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    ".next",
-    "out"
-  ]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", ".next", "out"]
 }

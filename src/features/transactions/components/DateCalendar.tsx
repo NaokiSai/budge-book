@@ -1,42 +1,83 @@
-import dayjs from 'dayjs';
 import Badge from '@mui/material/Badge';
+import type { SxProps } from '@mui/material/styles';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import {
+  type DateCalendarProps,
+  DateCalendar as MuiDateCalendar,
+} from '@mui/x-date-pickers/DateCalendar';
+import { DayCalendarSkeleton } from '@mui/x-date-pickers/DayCalendarSkeleton';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { PickerDay, type PickerDayProps } from '@mui/x-date-pickers/PickerDay';
-import { DateCalendar as MuiDateCalendar, type DateCalendarProps } from '@mui/x-date-pickers/DateCalendar';
-import { DayCalendarSkeleton } from '@mui/x-date-pickers/DayCalendarSkeleton';
-import { useRef } from 'react';
+import { BASE_COLOR } from '@src/constants/color';
+import dayjs from 'dayjs';
+import React, { useRef } from 'react';
 
 const initialValue = dayjs(new Date());
 
-function Day(props: PickerDayProps & { highlightedDays?: number[] }) {
-  const { highlightedDays = [], day, outsideCurrentMonth, ...other } = props;
+const HighlightedDaysContext = React.createContext<number[]>([]);
 
-  const isSelected =
-    !props.outsideCurrentMonth && highlightedDays.indexOf(props.day.date()) >= 0;
+const getCalendarStyles = (loading: boolean): SxProps => ({
+  height: 'fit-content',
+  '& .MuiDayCalendar-weekDayLabel': {
+    height: 'fit-content',
+  },
+  '& .MuiDayCalendar-monthContainer': {
+    position: 'relative',
+  },
+  '& .MuiPickersSlideTransition-root': {
+    height: 'fit-content',
+    minHeight: 'unset',
+    transition: 'height 0.2s ease',
+  },
+  minHeight: loading ? 'unset' : 'fit-content',
+  ' .Mui-selected': { backgroundColor: BASE_COLOR.FOREST_GREEN },
+  ' .MuiPickersDay-root.Mui-selected': { zIndex: -1 },
+});
+
+function Day(props: PickerDayProps & { highlightedDays?: number[] }) {
+  const { day, outsideCurrentMonth, ...other } = props;
+  const highlightedDays = React.useContext(HighlightedDaysContext);
+  const isSelected = !props.outsideCurrentMonth && highlightedDays.indexOf(props.day.date()) >= 0;
 
   return (
     <Badge
-      sx={{ '.MuiBadge-badge': { top: '80%', right: '50%', padding: '0', minWidth: '4px', fontSize: '12px', zIndex: 1, color: '#D86C40' } }}
+      sx={{
+        '.MuiBadge-badge': {
+          top: '80%',
+          right: '50%',
+          padding: '0',
+          minWidth: '4px',
+          fontSize: '12px',
+          zIndex: 1,
+          color: BASE_COLOR.TERRACOTTA,
+        },
+      }}
       key={props.day.toString()}
       overlap="circular"
       badgeContent={isSelected ? '●' : undefined}
     >
-      <PickerDay {...other} outsideCurrentMonth={outsideCurrentMonth} day={day} sx={{ borderRadius: '4px' }} />
+      <PickerDay
+        {...other}
+        outsideCurrentMonth={outsideCurrentMonth}
+        day={day}
+        sx={{ borderRadius: '4px' }}
+      />
     </Badge>
   );
 }
 
-type DateCalendarServerRequestProps = Pick<DateCalendarProps, "value" | "onMonthChange" | "onChange"> & {
-  highlightedDays: number[]
-  loading: boolean
-}
+type DateCalendarServerRequestProps = Pick<
+  DateCalendarProps,
+  'value' | 'onMonthChange' | 'onChange'
+> & {
+  highlightedDays: number[];
+  loading: boolean;
+};
 
-// 
 /**
  * DateCalendarServerRequest
- * @param props 
- * @returns 
+ * @param props
+ * @returns
  */
 export const DateCalendar = (props: DateCalendarServerRequestProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -75,47 +116,31 @@ export const DateCalendar = (props: DateCalendarServerRequestProps) => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <MuiDateCalendar
-        ref={containerRef}
-        value={props.value}
-        defaultValue={initialValue}
-        onMonthChange={(newMonth) => {
-          if (props.onMonthChange) {
-            props.onMonthChange(newMonth);
-          }
-        }}
-        // loading={props.loading}
-        renderLoading={() => <DayCalendarSkeleton />}
-        slots={{
-          day: Day,
-        }}
-        slotProps={{
-          day: {
-            highlightedDays: props.highlightedDays,
-          } as any,
-        }}
-        sx={() => ({
-          height: 'fit-content',
-          '& .MuiDayCalendar-weekDayLabel': {
-            height: 'fit-content'
-          },
-          '& .MuiDayCalendar-monthContainer': {
-            position: 'relative',
-          },
-          '& .MuiPickersSlideTransition-root': {
-            // minHeight: `${boxHeight}px`,
-            // height: `${boxHeight}px`,
-            height: 'fit-content',
-            minHeight: 'unset',
-            transition: 'height 0.2s ease', // 月切り替え時のスムーズなアニメーション
-          },
-          minHeight: props.loading ? 'unset' : 'fit-content',
-          ' .Mui-selected': { backgroundColor: '#395D43' },
-          ' .MuiPickersDay-root.Mui-selected': { zIndex: -1 },
-        })}
-        onChange={props.onChange}
-      />
-      {/* </Box> */}
+      <HighlightedDaysContext.Provider value={props.highlightedDays}>
+        <MuiDateCalendar
+          ref={containerRef}
+          value={props.value}
+          defaultValue={initialValue}
+          onMonthChange={(newMonth) => {
+            if (props.onMonthChange) {
+              props.onMonthChange(newMonth);
+            }
+          }}
+          // loading={props.loading}
+          renderLoading={() => <DayCalendarSkeleton />}
+          slots={{
+            day: Day,
+          }}
+          // slotProps={{
+          //   day: {
+          //     highlightedDays: props.highlightedDays,
+          //   } as any,
+          // }}
+          sx={getCalendarStyles(props.loading)}
+          onChange={props.onChange}
+        />
+        {/* </Box> */}
+      </HighlightedDaysContext.Provider>
     </LocalizationProvider>
   );
 };

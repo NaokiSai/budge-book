@@ -2,13 +2,9 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "es2023",
-    "lib": [
-      "ES2023"
-    ],
+    "lib": ["ES2023"],
     "module": "esnext",
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "skipLibCheck": true,
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -22,39 +18,16 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@src/*": [
-        "./src/*"
-      ],
-      "@pages/*": [
-        "./src/pages/*"
-      ],
-      "@components/*": [
-        "./src/components/*"
-      ],
-      "@type/*": [
-        "./src/type/*"
-      ],
-      "@styledComponents/*": [
-        "./src/styledComponents/*"
-      ],
-      "@service/*": [
-        "./src/service/*"
-      ],
-      "@assets/*": [
-        "./src/assets/*"
-      ],
-      "@css/*": [
-        "./src/css/*"
-      ],
+      "@src/*": ["./src/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@components/*": ["./src/components/*"],
+      "@type/*": ["./src/type/*"],
+      "@styledComponents/*": ["./src/styledComponents/*"],
+      "@service/*": ["./src/service/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@css/*": ["./src/css/*"]
     }
   },
-  "include": [
-    "vite.config.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    ".next",
-    "out"
-  ]
+  "include": ["vite.config.ts"],
+  "exclude": ["node_modules", "dist", ".next", "out"]
 }

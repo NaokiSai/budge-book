@@ -1,6 +1,6 @@
-import { useMemo } from "react";
-import dayjs from "dayjs";
-import type { DataEntry } from "@src/type/type";
+import type { DataEntry } from '@src/type/type';
+import dayjs from 'dayjs';
+import { useMemo } from 'react';
 
 type UseFilteredTransactionsProps = {
   // ここに必要なプロパティを追加する場合は、型定義を行う
@@ -13,7 +13,7 @@ export const useFilteredTransactions = (props: UseFilteredTransactionsProps) => 
   // 1. 選択中の日付を "YYYY-MM-DD" 形式の文字列に変換
   const targetDateStr = useMemo(() => {
     const date = selectedDate || dayjs();
-    return date.format("YYYY-MM-DD");
+    return date.format('YYYY-MM-DD');
   }, [selectedDate]);
 
   // 2. dataCtx の中から、選択された日付と `entry.date` が一致するものだけを抽出
@@ -36,7 +36,7 @@ export const useFilteredTransactions = (props: UseFilteredTransactionsProps) => 
 
   return {
     filteredEntries, // 選択日に一致する明細リスト（BudgeListへ渡す用）
-    totalAmount,     // 選択日の合計金額
+    totalAmount, // 選択日の合計金額
     highlightedDays, // カレンダーのハイライト用配列
   };
 };

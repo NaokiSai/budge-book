@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
 import { MASTERS } from '@service/master';
 import type { CategoryGroup, ChartDataCategoryTotals, DataEntry } from '@type/type';
+import { useMemo } from 'react';
 
 export const useTransactionAnalytics = (transactions: DataEntry[]) => {
   return useMemo(() => {
@@ -12,18 +12,16 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
     const categoryEntriesMap: { [key: string]: DataEntry[] } = {};
 
     // 1. ICATを含まないデータをフィルタリングし、カテゴリごとに集計・グループ化する
-    transactions
-      // .filter((entry: any) => !entry.category.includes('ICAT'))
-      .forEach((entry: any) => {
-        if (entry.category) {
-          if (!categoryTotals[entry.category]) {
-            categoryTotals[entry.category] = 0;
-            categoryEntriesMap[entry.category] = [];
-          }
-          categoryTotals[entry.category] += Number(entry.amount || 0);
-          categoryEntriesMap[entry.category].push(entry);
+    transactions.forEach((entry: DataEntry) => {
+      if (entry.category) {
+        if (!categoryTotals[entry.category]) {
+          categoryTotals[entry.category] = 0;
+          categoryEntriesMap[entry.category] = [];
         }
-      });
+        categoryTotals[entry.category] += Number(entry.amount || 0);
+        categoryEntriesMap[entry.category].push(entry);
+      }
+    });
 
     const calculatedTotal = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
 
@@ -49,8 +47,8 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
     }));
 
     return {
-      chartData: sortedChartData,   // グラフ用データ
-      categoryGroups,               // ★ カテゴリごとの配列データ（UIでループして回しやすい！）
+      chartData: sortedChartData, // グラフ用データ
+      categoryGroups, // ★ カテゴリごとの配列データ（UIでループして回しやすい！）
       totalAmount: calculatedTotal, // 総額
     };
   }, [transactions]);

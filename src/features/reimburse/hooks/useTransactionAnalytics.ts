@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
 import type { DataEntry, DataPayerReimburseTotals, PayerReimburseTotalsGroup } from '@type/type';
+import { useMemo } from 'react';
 
 export const useTransactionAnalytics = (transactions: DataEntry[]) => {
   return useMemo(() => {
@@ -27,7 +27,7 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
     // 2. データを作成
     const temp: DataPayerReimburseTotals[] = Object.keys(paymentPersonTotals).map((key) => ({
       paymentPerson: key,
-      total: paymentPersonTotals[key]
+      total: paymentPersonTotals[key],
     }));
 
     // 3. ★ 画面のカテゴリ別リスト表示にそのまま使える配列（カテゴリグループ配列）を作成
@@ -37,7 +37,7 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
     }));
 
     return {
-      payerReimburseTotalsGroup,               // ★ カテゴリごとの配列データ（UIでループして回しやすい！）
+      payerReimburseTotalsGroup, // ★ カテゴリごとの配列データ（UIでループして回しやすい！）
     };
   }, [transactions]);
 };

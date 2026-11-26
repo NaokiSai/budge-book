@@ -1,9 +1,7 @@
-import { styled } from '@mui/material/styles';
 import Box, { type BoxProps } from '@mui/material/Box';
+import { styled } from '@mui/material/styles';
 
-export const PageContainer = styled((props: BoxProps) => (
-  <Box component="main" {...props} />
-))({
+export const PageContainer = styled((props: BoxProps) => <Box component="main" {...props} />)({
   // 画面全体の高さからAppBarの高さを引く
   height: '100vh',
   width: '100vw',

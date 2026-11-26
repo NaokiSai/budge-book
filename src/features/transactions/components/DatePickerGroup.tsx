@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Select, FormControl, Typography, Stack } from '@mui/material';
+import FormControl from '@mui/material/FormControl';
+import Select from '@mui/material/Select';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { SETTING_YEAR } from '@src/constants/setting';
 import dayjs, { Dayjs } from 'dayjs';
+import React, { useEffect, useState } from 'react';
 import { StyledMenuItem } from './forms/StyledMenuItem';
 
 type DatePickerGroupProps = {
@@ -18,13 +22,9 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
   const [month, setMonth] = useState<number>(
     Number(initialDate?.format('MM') ?? dayjs().format('MM'))
   );
-  const [day, setDay] = useState<number>(
-    Number(initialDate?.format('DD') ?? dayjs().format('DD'))
-  );
+  const [day, setDay] = useState<number>(Number(initialDate?.format('DD') ?? dayjs().format('DD')));
 
-  const [maxDays, setMaxDays] = useState<number>(
-    initialDate ? initialDate.daysInMonth() : 31
-  );
+  const [maxDays, setMaxDays] = useState<number>(initialDate ? initialDate.daysInMonth() : 31);
 
   // ★ ユーザーの操作時のみ親に通知する関数
   const notifyDateChange = (y: number, m: number, d: number) => {
@@ -41,7 +41,7 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
     if (day > lastDayOfMonth) {
       setDay(lastDayOfMonth);
     }
-  }, [year, month]);
+  }, [year, month, day]);
 
   return (
     <Stack direction="row" spacing={1} sx={{ mx: 'auto', width: 'fit-content' }}>
@@ -55,22 +55,27 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
             const lastDay = dayjs(`${newYear}-${month}-01`).endOf('month').date();
             const newDay = day > lastDay ? lastDay : day;
             if (day > lastDay) setDay(newDay);
-            
+
             // ユーザーが変更したときだけ通知
             notifyDateChange(newYear, month, newDay);
           }}
           sx={{ width: 90 }}
-          size="small">
-          {[2024, 2025, 2026, 2027, 2028, 2029, 2030].map(y => (
-            <StyledMenuItem key={y} value={y}>{y}</StyledMenuItem>
+          size="small"
+        >
+          {SETTING_YEAR.map((y) => (
+            <StyledMenuItem key={y} value={y}>
+              {y}
+            </StyledMenuItem>
           ))}
         </Select>
       </FormControl>
 
       {/* 月 */}
-      {(range === 'month' || range === 'date') &&
+      {(range === 'month' || range === 'date') && (
         <React.Fragment>
-          <Typography variant="h6" sx={{ alignSelf: 'center' }}>/</Typography>
+          <Typography variant="h6" sx={{ alignSelf: 'center' }}>
+            /
+          </Typography>
           <FormControl>
             <Select
               value={month}
@@ -85,18 +90,24 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
                 notifyDateChange(year, newMonth, newDay);
               }}
               size="small"
-              sx={{ width: 70 }}>
+              sx={{ width: 70 }}
+            >
               {[...Array(12)].map((_, i) => (
-                <StyledMenuItem key={i + 1} value={i + 1}>{i + 1}</StyledMenuItem>
+                <StyledMenuItem key={i + 1} value={i + 1}>
+                  {i + 1}
+                </StyledMenuItem>
               ))}
             </Select>
           </FormControl>
-        </React.Fragment>}
+        </React.Fragment>
+      )}
 
       {/* 日 */}
-      {range === 'date' &&
+      {range === 'date' && (
         <React.Fragment>
-          <Typography variant="h6" sx={{ alignSelf: 'center' }}>/</Typography>
+          <Typography variant="h6" sx={{ alignSelf: 'center' }}>
+            /
+          </Typography>
           <FormControl>
             <Select
               value={day}
@@ -111,11 +122,14 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
               sx={{ width: 70 }}
             >
               {[...Array(maxDays)].map((_, i) => (
-                <StyledMenuItem key={i + 1} value={i + 1}>{i + 1}</StyledMenuItem>
+                <StyledMenuItem key={i + 1} value={i + 1}>
+                  {i + 1}
+                </StyledMenuItem>
               ))}
             </Select>
           </FormControl>
-        </React.Fragment>}
+        </React.Fragment>
+      )}
     </Stack>
   );
 };

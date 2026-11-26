@@ -1,9 +1,11 @@
-// src/features/transactions/components/EditButton.tsx (パスは一例です)
-import { Stack, styled, Typography } from "@mui/material"
-import { SwipeAction } from "react-swipeable-list"
-import type { DataEntry } from "@type/type"
+import Stack from '@mui/material/Stack';
+import { styled } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+
+import type { DataEntry } from '@type/type';
+import { SwipeAction } from 'react-swipeable-list';
 import 'react-swipeable-list/dist/styles.css';
-import '@css/BudgeList.css'
+import '@css/BudgeList.css';
 import EditIcon from '@mui/icons-material/Edit';
 
 const StyledStack = styled(Stack)({
@@ -17,8 +19,8 @@ const StyledStack = styled(Stack)({
   color: 'white',
   cursor: 'pointer',
   justifyContent: 'center',
-  marginRight: 1
-})
+  marginRight: 1,
+});
 
 interface EditButtonProps {
   data: DataEntry;
@@ -29,7 +31,9 @@ export const EditButton = ({ data, onEdit }: EditButtonProps) => (
   <SwipeAction onClick={() => onEdit(data)}>
     <StyledStack>
       <EditIcon />
-      <Typography variant="button" sx={{ fontSize: 12 }}>編集</Typography>
+      <Typography variant="button" sx={{ fontSize: 12 }}>
+        編集
+      </Typography>
     </StyledStack>
   </SwipeAction>
 );

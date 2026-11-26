@@ -1,8 +1,10 @@
-import { BottomNavigation, styled } from "@mui/material";
+import BottomNavigation from '@mui/material/BottomNavigation';
+import { styled } from '@mui/material/styles';
+import { BASE_COLOR } from '@src/constants/color';
 
-export const StyledBottomNavigation = styled(BottomNavigation)(({
+export const StyledBottomNavigation = styled(BottomNavigation)({
   overflow: 'visible',
-  backgroundColor: '#F5F5F5',
+  backgroundColor: BASE_COLOR.LIGHTER_GRAY,
   height: 64,
   '& .MuiBottomNavigationAction-root': {
     minWidth: 'auto',
@@ -10,6 +12,6 @@ export const StyledBottomNavigation = styled(BottomNavigation)(({
     fontSize: '0.65rem',
     '&.Mui-selected': {
       fontSize: '0.65rem',
-    }
-  }
-}));
+    },
+  },
+});

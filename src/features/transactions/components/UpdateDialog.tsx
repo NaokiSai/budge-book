@@ -1,11 +1,18 @@
-import { useEffect, useState, useCallback } from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Typography, Stack, Box } from '@mui/material';
+import Box from '@mui/material/Box';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { BASE_COLOR } from '@src/constants/color';
 import { Button } from '@styledComponents/Button';
 import type { DataEntry } from '@type/type';
-import { DatePickerGroup } from './DatePickerGroup';
-import { DataFormFields } from './DataFormFields';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
+import { useCallback, useEffect, useState } from 'react';
+import { DataFormFields } from './DataFormFields';
+import { DatePickerGroup } from './DatePickerGroup';
 
 interface UpdateDialogProps {
   open: boolean;
@@ -14,12 +21,7 @@ interface UpdateDialogProps {
   willEditData: DataEntry;
 }
 
-export const UpdateDialog = ({
-  open,
-  onOk,
-  onCancel,
-  willEditData,
-}: UpdateDialogProps) => {
+export const UpdateDialog = ({ open, onOk, onCancel, willEditData }: UpdateDialogProps) => {
   // 1. 状態管理をオブジェクトに集約
   const [formState, setFormState] = useState({
     amount: willEditData.amount,
@@ -30,7 +32,9 @@ export const UpdateDialog = ({
     purchaseStore: willEditData.shop,
     memo: willEditData.memo,
   });
-  const [selectedTempDate, setSelectedTempDate] = useState<Dayjs | undefined>(dayjs(willEditData.date));
+  const [selectedTempDate, setSelectedTempDate] = useState<Dayjs | undefined>(
+    dayjs(willEditData.date)
+  );
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('データを編集してください。');
 
@@ -52,9 +56,12 @@ export const UpdateDialog = ({
   }, [open, willEditData]);
 
   // 3. フィールド更新用ハンドラー
-  const updateField = useCallback((field: keyof typeof formState) => (value: any) => {
-    setFormState((prev) => ({ ...prev, [field]: value }));
-  }, []);
+  const updateField = useCallback(
+    (field: keyof typeof formState) => (value: (typeof formState)[keyof typeof formState]) => {
+      setFormState((prev) => ({ ...prev, [field]: value }));
+    },
+    []
+  );
 
   // 4. 保存処理（堅牢なエラーハンドリングとクローズ・日付同期を追加）
   const handleSave = async () => {
@@ -103,10 +110,7 @@ export const UpdateDialog = ({
         </Stack>
       </DialogContent>
 
-      <Typography
-        variant="body2"
-        sx={{ bgcolor: 'action.hover', width: '85%', mx: 'auto', p: 1, borderRadius: 1 }}
-      >
+      <Typography variant="body2" sx={{ width: '85%', mx: 'auto', p: 1, borderRadius: 1 }}>
         {message}
       </Typography>
 
@@ -114,7 +118,7 @@ export const UpdateDialog = ({
         <Button onClick={handleSave} loading={loading} variant="contained">
           保存
         </Button>
-        <Button onClick={handleClose} sx={{ bgcolor: 'action.disabledBackground' }}>
+        <Button onClick={handleClose} sx={{ bgcolor: BASE_COLOR.LIGHT_GLAY }}>
           閉じる
         </Button>
       </DialogActions>

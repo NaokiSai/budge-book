@@ -1,16 +1,17 @@
 // src/features/transactions/hooks/useAddTransaction.ts
-import { useState, useCallback } from "react";
-import dayjs from "dayjs";
-import type { DataEntry } from "@type/type";
+
+import type { DataEntry } from '@type/type';
+import dayjs from 'dayjs';
+import { useCallback, useState } from 'react';
 
 const INITIAL_FORM_STATE = {
-  amount: "" as string | number,
-  paymentPerson: "",
-  category: "",
-  paymentMethod: "",
-  isAdvance: "",
-  purchaseStore: "",
-  memo: "",
+  amount: '' as string | number,
+  paymentPerson: '',
+  category: '',
+  paymentMethod: '',
+  isAdvance: '',
+  purchaseStore: '',
+  memo: '',
 };
 
 interface UseAddTransactionProps {
@@ -22,13 +23,16 @@ interface UseAddTransactionProps {
 export const useAddTransaction = ({ selectedDateCtx, onSave }: UseAddTransactionProps) => {
   const [formState, setFormState] = useState(INITIAL_FORM_STATE);
 
-  const updateField = useCallback((field: keyof typeof INITIAL_FORM_STATE) => (value: any) => {
-    setFormState((prev) => ({ ...prev, [field]: value }));
-  }, []);
+  const updateField = useCallback(
+    (field: keyof typeof INITIAL_FORM_STATE) => (value: keyof typeof INITIAL_FORM_STATE) => {
+      setFormState((prev) => ({ ...prev, [field]: value }));
+    },
+    []
+  );
 
   const handleSave = async () => {
-    const id = dayjs().format("YYYYMMDDHHmmss");
-    const dateStr = selectedDateCtx?.format("YYYY-MM-DD") ?? "2000-01-01";
+    const id = dayjs().format('YYYYMMDDHHmmss');
+    const dateStr = selectedDateCtx?.format('YYYY-MM-DD') ?? '2000-01-01';
 
     const payload: DataEntry = {
       id,

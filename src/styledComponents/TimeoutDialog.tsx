@@ -1,7 +1,13 @@
-import { useState, useEffect } from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Typography, Box, LinearProgress } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import LinearProgress from '@mui/material/LinearProgress';
+import Typography from '@mui/material/Typography';
 import { Button } from '@styledComponents/Button';
+import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface TimeoutDialogProps {
   open: boolean;
@@ -16,6 +22,22 @@ export const TimeoutDialog = (props: TimeoutDialogProps) => {
   const { open = false, onClose, resetContext } = props;
   const navigate = useNavigate();
   const [countdown, setCountdown] = useState(10);
+
+  const handleNavigate = useCallback(() => {
+    // 1. React コンテキストの状態を丸ごと初期値に戻す
+    if (resetContext) {
+      resetContext();
+    }
+
+    // 2. localStorage は無差別に clear() せず、アプリ固有の認証・キャッシュキーのみ個別削除する
+    localStorage.removeItem('idToken');
+    localStorage.removeItem('user');
+    localStorage.removeItem('user_name');
+    localStorage.removeItem('app_icon_cache_v1');
+
+    onClose();
+    navigate('/login');
+  }, [resetContext, onClose, navigate]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -38,23 +60,7 @@ export const TimeoutDialog = (props: TimeoutDialogProps) => {
     return () => {
       if (timer) window.clearInterval(timer);
     };
-  }, [open]);
-
-  const handleNavigate = () => {
-    // 1. React コンテキストの状態を丸ごと初期値に戻す
-    if (resetContext) {
-      resetContext();
-    }
-
-    // 2. localStorage は無差別に clear() せず、アプリ固有の認証・キャッシュキーのみ個別削除する
-    localStorage.removeItem('id_token');
-    localStorage.removeItem('user');
-    localStorage.removeItem('user_name');
-    localStorage.removeItem('app_icon_cache_v1');
-
-    onClose();
-    navigate('/login');
-  };
+  }, [open, handleNavigate]);
 
   return (
     <Dialog open={open} onClose={handleNavigate}>
@@ -71,9 +77,7 @@ export const TimeoutDialog = (props: TimeoutDialogProps) => {
         </Box>
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleNavigate}>
-          今すぐログイン画面へ
-        </Button>
+        <Button onClick={handleNavigate}>今すぐログイン画面へ</Button>
       </DialogActions>
     </Dialog>
   );

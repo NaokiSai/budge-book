@@ -1,10 +1,10 @@
-import { DateCalendar } from '@features/transactions/components/DateCalendar'
-import { BudgeList } from '@features/transactions/components/BudgeList';
-import { TotalAmount } from '@styledComponents/TotalAmount';
-import React, { useRef, useEffect } from 'react';
 import { useData } from '@cnxt/DataContext';
-import dayjs, { Dayjs } from 'dayjs';
+import { BudgeList } from '@features/transactions/components/BudgeList';
+import { DateCalendar } from '@features/transactions/components/DateCalendar';
 import { useFilteredTransactions } from '@src/features/transactions/hooks/useFilteredTransactions';
+import { TotalAmount } from '@styledComponents/TotalAmount';
+import dayjs, { Dayjs } from 'dayjs';
+import React, { useEffect, useRef } from 'react';
 
 function Home() {
   const {
@@ -16,30 +16,54 @@ function Home() {
     handleUpdateData,
     handleDeleteData,
     setSelectedMonthCtx,
-    selectedMonthCtx
+    selectedMonthCtx,
   } = useData();
 
   const requestAbortController = useRef<AbortController | null>(null);
 
+  // useEffect(() => {
+  //   // すでに日付や月がセットされている場合は、Home画面に戻ってきたときの強制上書き・再フェッチを防ぐ
+  //   if (!selectedDateCtx) {
+  //     setSelectedDateCtx(dayjs());
+  //   }
+  //   if (!selectedMonthCtx) {
+  //     // ※selectedMonthCtxをDataContextから取得している場合
+  //     const currentMonth = dayjs().startOf('month');
+  //     setSelectedMonthCtx(currentMonth);
+  //   }
+  // }, []);
+
+  const isInitializedRef = useRef(false);
+
   useEffect(() => {
-    // すでに日付や月がセットされている場合は、Home画面に戻ってきたときの強制上書き・再フェッチを防ぐ
+    // 初回マウント時、または未セット状態から初期値が入るまでのみ実行
+    if (isInitializedRef.current) return;
+
+    let initialized = false;
+
     if (!selectedDateCtx) {
       setSelectedDateCtx(dayjs());
+      initialized = true;
     }
-    if (!selectedMonthCtx) { // ※selectedMonthCtxをDataContextから取得している場合
-      const currentMonth = dayjs().startOf('month');
-      setSelectedMonthCtx(currentMonth);
+
+    if (!selectedMonthCtx) {
+      setSelectedMonthCtx(dayjs().startOf('month'));
+      initialized = true;
     }
-  }, []);
+
+    if (initialized || (selectedDateCtx && selectedMonthCtx)) {
+      isInitializedRef.current = true;
+    }
+  }, [selectedDateCtx, selectedMonthCtx, setSelectedDateCtx, setSelectedMonthCtx]);
 
   // コンテキストから得た dataCtx と selectedDateCtx を純粋な計算フックに渡す
   const {
     filteredEntries, // 選択日に一致する明細リスト（BudgeListへ渡す用）
-    totalAmount,     // 選択日の合計金額
+    totalAmount, // 選択日の合計金額
     highlightedDays, // カレンダーのハイライト用配列
   } = useFilteredTransactions({
     data: dataCtx,
-    selectedDate: selectedDateCtx || null
+    selectedDate: selectedDateCtx || null,
   });
 
   const handleDateChange = async (newValue: Dayjs | null) => {
