@@ -1,5 +1,6 @@
 import { MASTERS } from '@service/master';
 import type { CategoryGroup, ChartDataCategoryTotals, DataEntry } from '@type/type';
+import { groupTransactions } from '@features/shared/groupTransactions';
 import { useMemo } from 'react';
 
 export const useTransactionAnalytics = (transactions: DataEntry[]) => {
@@ -8,34 +9,18 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
       return { chartData: [], categoryGroups: [], totalAmount: 0 };
     }
 
-    const categoryTotals: { [key: string]: number } = {};
-    const categoryEntriesMap: { [key: string]: DataEntry[] } = {};
+    const groups = groupTransactions(transactions, (entry) => entry.category);
+    const calculatedTotal = groups.reduce((sum, group) => sum + group.total, 0);
 
-    // 1. ICATを含まないデータをフィルタリングし、カテゴリごとに集計・グループ化する
-    transactions.forEach((entry: DataEntry) => {
-      if (entry.category) {
-        if (!categoryTotals[entry.category]) {
-          categoryTotals[entry.category] = 0;
-          categoryEntriesMap[entry.category] = [];
-        }
-        categoryTotals[entry.category] += Number(entry.amount || 0);
-        categoryEntriesMap[entry.category].push(entry);
-      }
-    });
-
-    const calculatedTotal = Object.values(categoryTotals).reduce((a, b) => a + b, 0);
-
-    // 2. グラフ用のデータを作成
-    const temp: ChartDataCategoryTotals[] = Object.keys(categoryTotals).map((key) => ({
-      catid: key,
-      value: categoryTotals[key],
-      label: MASTERS.getPaymentCategoryName(key),
-      rate: calculatedTotal > 0 ? (categoryTotals[key] / calculatedTotal) * 100 : 0,
+    const temp: ChartDataCategoryTotals[] = groups.map((group) => ({
+      catid: group.key,
+      value: group.total,
+      label: MASTERS.getPaymentCategoryName(group.key),
+      rate: calculatedTotal > 0 ? (group.total / calculatedTotal) * 100 : 0,
     }));
 
     const sortedChartData = [...temp].sort((a, b) => (b.rate as number) - (a.rate as number));
 
-    // 3. ★ 画面のカテゴリ別リスト表示にそのまま使える配列（カテゴリグループ配列）を作成
     const categoryGroups: CategoryGroup[] = sortedChartData.map((item) => ({
       chartData: {
         catid: item.catid,
@@ -43,7 +28,7 @@ export const useTransactionAnalytics = (transactions: DataEntry[]) => {
         value: item.value,
         rate: item.rate ?? 0,
       },
-      entries: categoryEntriesMap[item.catid] || [], // そのカテゴリに属する明細の配列
+      entries: groups.find((group) => group.key === item.catid)?.entries || [],
     }));
 
     return {

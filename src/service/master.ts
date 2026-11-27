@@ -1,6 +1,8 @@
 /**
  * 利用者・カテゴリのマスタ定義
  */
+const masterNameCache = new Map<string, Map<string, string>>();
+
 export const MASTERS = {
   // IDから名前への変換関数群
   getMasterName(
@@ -14,8 +16,15 @@ export const MASTERS = {
     id: string | number
   ): string {
     const master = MASTERS[type] as Array<{ id: string | number; name: string }>;
-    const found = master?.find((item) => item.id === String(id));
-    return found ? found.name : String(id); // 見つからない場合はIDそのものを返す
+    const key = String(id);
+    let nameIndex = masterNameCache.get(type);
+
+    if (!nameIndex) {
+      nameIndex = new Map(master.map((item) => [String(item.id), item.name]));
+      masterNameCache.set(type, nameIndex);
+    }
+
+    return nameIndex.get(key) ?? key;
   },
 
   // 各コード別の変換関数（便利用）

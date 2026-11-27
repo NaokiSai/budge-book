@@ -6,8 +6,9 @@ import { BASE } from '@src/constants/setting';
 import { BudgeCategoryImage } from '@src/features/analytics/components/list/BudgeCategoryImage';
 import { ListItem } from '@styledComponents/ListItem';
 import type { DataEntry } from '@type/type';
+import { memo } from 'react';
 
-export const BudgeListItem = ({ entry }: { entry: DataEntry }) => {
+export const BudgeListItem = memo(function BudgeListItem({ entry }: { entry: DataEntry }) {
   return (
     <ListItem key={entry.id}>
       <Stack direction="row" spacing={2} sx={{ width: '100%' }}>
@@ -47,4 +48,4 @@ export const BudgeListItem = ({ entry }: { entry: DataEntry }) => {
       </Stack>
     </ListItem>
   );
-};
+});

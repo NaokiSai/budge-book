@@ -5,9 +5,9 @@ import { BASE } from '@src/constants/setting';
 import { ListItem } from '@styledComponents/ListItem';
 import type { ChartDataCategoryTotals } from '@type/type';
 import { BudgeCategoryImage } from './BudgeCategoryImage';
-import { BudgeCategoryTotalAmountTypograhpy } from './BudgeCategoryTotalAmountTypograhpy';
-import { BudgeCategoryTypograhpy } from './BudgeCategoryTypograhpy';
-import { BudgeRateTypograhpy } from './BudgeRateTypograhpy';
+import { BudgeCategoryTotalAmountTypography } from './BudgeCategoryTotalAmountTypography';
+import { BudgeCategoryTypography } from './BudgeCategoryTypography';
+import { BudgeRateTypography } from './BudgeRateTypography';
 
 /**
  * BudgeCategoryListItemProps
@@ -43,13 +43,13 @@ export const BudgeCategoryListItem = (props: BudgeCategoryListItemProps) => {
             sx={{ flexGrow: 1, justifyContent: 'center', width: 'calc(100% - 36px)' }}
           >
             <Stack direction="row" sx={{ width: '100%' }}>
-              <BudgeCategoryTypograhpy color={color}>
+              <BudgeCategoryTypography color={color}>
                 {MASTERS.getPaymentCategoryName(data.label)}
-              </BudgeCategoryTypograhpy>
-              <BudgeCategoryTotalAmountTypograhpy color={color}>
+              </BudgeCategoryTypography>
+              <BudgeCategoryTotalAmountTypography color={color}>
                 {Number(data.value).toLocaleString()}円
-              </BudgeCategoryTotalAmountTypograhpy>
-              <BudgeRateTypograhpy color={color}>{data.rate?.toFixed(1)}%</BudgeRateTypograhpy>
+              </BudgeCategoryTotalAmountTypography>
+              <BudgeRateTypography color={color}>{data.rate?.toFixed(1)}%</BudgeRateTypography>
             </Stack>
           </Stack>
         </Stack>

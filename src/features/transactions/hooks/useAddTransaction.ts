@@ -4,8 +4,18 @@ import type { DataEntry } from '@type/type';
 import dayjs from 'dayjs';
 import { useCallback, useState } from 'react';
 
-const INITIAL_FORM_STATE = {
-  amount: '' as string | number,
+export type TransactionFormState = {
+  amount: string | number;
+  paymentPerson: string;
+  category: string;
+  paymentMethod: string;
+  isAdvance: string;
+  purchaseStore: string;
+  memo: string;
+};
+
+const INITIAL_FORM_STATE: TransactionFormState = {
+  amount: '',
   paymentPerson: '',
   category: '',
   paymentMethod: '',
@@ -13,6 +23,10 @@ const INITIAL_FORM_STATE = {
   purchaseStore: '',
   memo: '',
 };
+
+export type UpdateTransactionFormField = <K extends keyof TransactionFormState>(
+  field: K
+) => (value: TransactionFormState[K]) => void;
 
 interface UseAddTransactionProps {
   selectedDateCtx: dayjs.Dayjs | undefined;
@@ -23,10 +37,11 @@ interface UseAddTransactionProps {
 export const useAddTransaction = ({ selectedDateCtx, onSave }: UseAddTransactionProps) => {
   const [formState, setFormState] = useState(INITIAL_FORM_STATE);
 
-  const updateField = useCallback(
-    (field: keyof typeof INITIAL_FORM_STATE) => (value: keyof typeof INITIAL_FORM_STATE) => {
-      setFormState((prev) => ({ ...prev, [field]: value }));
-    },
+  const updateField: UpdateTransactionFormField = useCallback(
+    <K extends keyof TransactionFormState>(field: K) =>
+      (value: TransactionFormState[K]) => {
+        setFormState((prev) => ({ ...prev, [field]: value }));
+      },
     []
   );
 

@@ -28,18 +28,12 @@ export const IconProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => Object.keys(icons).length === 0);
 
   // 2. 初回マウント時に一括取得（すでにキャッシュがあれば裏でフェッチするか、無ければローディング）
   useEffect(() => {
     const loadIcons = async () => {
       try {
-        // すでにローカルストレージにデータがある場合は、ローディングを瞬時に解除して体感速度を上げる
-        const hasCachedData = Object.keys(icons).length > 0;
-        if (!hasCachedData) {
-          setLoading(true);
-        }
-
         // 一括取得APIを実行
         const result = await getAllImages();
 
@@ -56,7 +50,7 @@ export const IconProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     loadIcons();
-  }, [icons]);
+  }, []);
 
   // 3. セッション切れやログアウト時にキャッシュを強制クリアする関数
   // const clearIconCache = () => {

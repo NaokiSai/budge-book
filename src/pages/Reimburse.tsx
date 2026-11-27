@@ -1,7 +1,8 @@
 // 立替金額表示
 
 import noDataUrl from '@assets/NoData.webp';
-import { useData } from '@cnxt/DataContext';
+import { usePeriod } from '@cnxt/PeriodContext';
+import { useTransactions } from '@cnxt/TransactionContext';
 import { useTransactionAnalytics } from '@features/reimburse/hooks/useTransactionAnalytics';
 import { DatePickerGroup } from '@features/transactions/components/DatePickerGroup';
 import Box from '@mui/material/Box';
@@ -17,18 +18,11 @@ import { Image } from '@styledComponents/Image';
 
 export default function Reimburse() {
   // コンテキストからデータや状態をもらう（ここでキャッシュされたデータを使う）
-  const {
-    dataCtx,
-    loadingCtx,
-    selectedDateCtx,
-    setSelectedDateCtx,
-    handleUpdateData,
-    handleDeleteData,
-    setSelectedMonthCtx,
-  } = useData();
+  const { selectedDate, setSelectedDate, setSelectedMonth } = usePeriod();
+  const { data, isLoading, handleUpdateData, handleDeleteData } = useTransactions();
 
   // コンテキストにある生データをフックに渡して、グラフ用の集計済みデータをもらう
-  const { payerReimburseTotalsGroup } = useTransactionAnalytics(dataCtx);
+  const { payerReimburseTotalsGroup } = useTransactionAnalytics(data);
 
   return (
     <PageContainer>
@@ -39,15 +33,15 @@ export default function Reimburse() {
         <Stack sx={{ mx: 'auto' }}>
           <DatePickerGroup
             range="month"
-            setSelectedDate={setSelectedMonthCtx}
-            initialDate={selectedDateCtx}
+            setSelectedDate={setSelectedMonth}
+            initialDate={selectedDate}
           />
         </Stack>
       </Stack>
       <Box sx={{ flexGrow: 1, overflow: 'auto', width: '100%' }}>
-        {payerReimburseTotalsGroup.map((payerReimburseTotal, index) => (
-          <Box key={index}>
-            {loadingCtx ? (
+        {payerReimburseTotalsGroup.map((payerReimburseTotal) => (
+          <Box key={payerReimburseTotal.paymentData.paymentPerson}>
+            {isLoading ? (
               <Skeleton variant="text" sx={{ m: 2, mb: 0, fontSize: '2rem', width: 200 }} />
             ) : (
               <Typography variant="h6" gutterBottom sx={{ m: 2, mb: 0 }}>
@@ -55,18 +49,21 @@ export default function Reimburse() {
               </Typography>
             )}
             <Divider variant="middle" />
-            <TotalAmount amount={payerReimburseTotal.paymentData.total} loading={loadingCtx} />
+            <TotalAmount amount={payerReimburseTotal.paymentData.total} loading={isLoading} />
             <BudgeList
               entries={payerReimburseTotal.entries}
-              isLoading={loadingCtx}
-              selectedDate={selectedDateCtx}
-              setSelectedDate={setSelectedDateCtx}
+              isLoading={isLoading}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
               onUpdate={handleUpdateData}
               onDelete={handleDeleteData}
             />
           </Box>
         ))}
-        {payerReimburseTotalsGroup.length === 0 && (
+        {isLoading && payerReimburseTotalsGroup.length === 0 && (
+          <Skeleton variant="rounded" height={120} sx={{ m: 2 }} />
+        )}
+        {!isLoading && payerReimburseTotalsGroup.length === 0 && (
           <Box sx={{ width: 'fit-content', height: '100%', m: 'auto', display: 'flex' }}>
             <Image src={noDataUrl} alt="No data" />
           </Box>

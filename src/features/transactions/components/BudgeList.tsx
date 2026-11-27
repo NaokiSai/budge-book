@@ -3,7 +3,7 @@ import Stack from '@mui/material/Stack';
 import type { DataEntry } from '@type/type';
 import { Type as ListType, SwipeableList, SwipeableListItem } from 'react-swipeable-list';
 import { BudgeListItem } from './list/BudgeListItem';
-import { BudgeListItemSkelton } from './list/BudgeListItemSkelton';
+import { BudgeListItemSkeleton } from './list/BudgeListItemSkeleton';
 import 'react-swipeable-list/dist/styles.css'; // スタイルを忘れずにインポート
 import noDataUrl from '@assets/NoData.webp';
 import { Image } from '@styledComponents/Image';
@@ -100,7 +100,7 @@ export const BudgeList = (props: BudgeListProps) => {
       {isLoading ? (
         <List>
           {[...Array(3)].map((_, index) => (
-            <BudgeListItemSkelton key={index} index={index} />
+            <BudgeListItemSkeleton key={index} index={index} />
           ))}
         </List>
       ) : null}

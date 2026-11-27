@@ -30,9 +30,12 @@ export const useFilteredTransactions = (props: UseFilteredTransactionsProps) => 
   // 4. カレンダーのハイライト用などに、データが存在する日（例: "DD" の数値）のリストを抽出
   const highlightedDays = useMemo(() => {
     if (!data || data.length === 0) return [];
-    const days = data.map((entry) => dayjs(entry.date).date());
+    const targetMonth = (selectedDate || dayjs()).format('YYYY-MM');
+    const days = data
+      .filter((entry) => entry.date.startsWith(targetMonth))
+      .map((entry) => dayjs(entry.date).date());
     return Array.from(new Set(days)); // 重複を除外
-  }, [data]);
+  }, [data, selectedDate]);
 
   return {
     filteredEntries, // 選択日に一致する明細リスト（BudgeListへ渡す用）

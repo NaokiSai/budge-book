@@ -7,22 +7,14 @@ import { FormMemo } from './forms/FormMemo';
 import { FormPaymentMethod } from './forms/FormPaymentMethod';
 import { FormPaymentPerson } from './forms/FormPaymentPerson';
 import { FormPurchaseStore } from './forms/FormPurchaseStore';
-
-// 1. formState の型を定義（anyを避ける場合）
-interface FormState {
-  amount: string | number;
-  paymentPerson: string;
-  category: string;
-  paymentMethod: string;
-  isAdvance: string;
-  purchaseStore: string;
-  memo: string;
-}
+import type {
+  TransactionFormState,
+  UpdateTransactionFormField,
+} from '../hooks/useAddTransaction';
 
 interface DataFormFieldsProps {
-  formState: FormState;
-  // 2. 引数 field が FormState のキーであることを明示
-  updateField: (field: keyof FormState) => (value: FormState[keyof FormState]) => void;
+  formState: TransactionFormState;
+  updateField: UpdateTransactionFormField;
 }
 
 export const DataFormFields = ({ formState, updateField }: DataFormFieldsProps) => {

@@ -2,11 +2,11 @@ import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import { ListItem } from '@styledComponents/ListItem';
 
-type BudgeListItemSkeltonProps = {
+type BudgeListItemSkeletonProps = {
   index: number;
 };
 
-export const BudgeListItemSkelton = (props: BudgeListItemSkeltonProps) => {
+export const BudgeListItemSkeleton = (props: BudgeListItemSkeletonProps) => {
   return (
     <ListItem key={props.index}>
       <Stack direction="row" sx={{ width: '100%', justifyContent: 'center', alignItems: 'center' }}>

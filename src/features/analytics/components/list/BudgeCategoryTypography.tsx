@@ -1,11 +1,11 @@
 import { styled } from '@mui/material/styles';
 import Typography, { type TypographyProps } from '@mui/material/Typography';
 
-type BudgeCategoryTypograhpyProps = TypographyProps & {
+type BudgeCategoryTypographyProps = TypographyProps & {
   color: string;
 };
 
-export const BudgeCategoryTypograhpy = styled(Typography)<BudgeCategoryTypograhpyProps>(
+export const BudgeCategoryTypography = styled(Typography)<BudgeCategoryTypographyProps>(
   ({ color }) => ({
     fontSize: 12,
     margin: '0px auto 0px 8px',

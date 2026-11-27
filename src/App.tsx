@@ -1,7 +1,7 @@
 import { AuthProvider } from '@cnxt/AuthContext';
 import { DataProvider } from '@cnxt/DataContext';
 import { MainLayout } from '@styledComponents/MainLayout';
-import { PageContainer } from '@styledComponents/PageContaner';
+import { PageContainer } from '@styledComponents/PageContainer';
 import { lazy } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 
