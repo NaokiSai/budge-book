@@ -51,13 +51,15 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
   useEffect(() => {
     if (!selectedMonthCtx) return;
 
+    setSelectedDateCtx(selectedMonthCtx);
+
     const monthStr = selectedMonthCtx.format('YYYY-MM');
 
     const fetchMonthData = async (targetMonth: string) => {
       setLoadingCtx(true);
       try {
         const response = await getData(targetMonth);
-        console.log('uuu');
+
         // タイムアウト（HTTP 419など）のハンドリング
         if (response?.status === 'error' && response.httpCode === 419) {
           setOpenTimeoutDialog(true);
@@ -78,7 +80,6 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
         setLoadingCtx(false);
       }
     };
-
     fetchMonthData(monthStr);
   }, [selectedMonthCtx]);
 

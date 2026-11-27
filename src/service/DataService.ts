@@ -46,7 +46,7 @@ export const getData = async (date: string): Promise<FetchDataResponse | null> =
 
     // 4. 通信実行（await で完了を待つ）
     const response = await gasClient.fetchData(idToken, date, 'detail', timestamp, true);
-    console.log(response);
+
     // GASClient側でエラーが返ってきた場合のチェック
     if (response.status === 'error') {
       throw new Error(response.message);

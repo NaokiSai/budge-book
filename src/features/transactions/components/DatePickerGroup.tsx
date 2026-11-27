@@ -28,7 +28,10 @@ export const DatePickerGroup = (props: DatePickerGroupProps) => {
 
   // ★ ユーザーの操作時のみ親に通知する関数
   const notifyDateChange = (y: number, m: number, d: number) => {
-    const newDate = dayjs(`${y}-${m.toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`);
+    const newDate =
+      range === 'date'
+        ? dayjs(`${y}-${m.toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`)
+        : dayjs(`${y}-${m.toString().padStart(2, '0')}-01`);
     setSelectedDate(newDate);
   };
 
