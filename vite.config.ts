@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      filename: 'manifest.json', // 名前を .json に固定
+      manifestFilename: 'manifest.json', // 名前を .json に固定
       injectRegister: 'auto',
       manifest: {
         name: 'おうち家計簿',
