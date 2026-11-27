@@ -100,7 +100,7 @@ class GASClient {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'login');
-      url.searchParams.append('idToken', idToken);
+      url.searchParams.append('id_token', idToken);
 
       // 指定いただいた構成でのリクエスト
       const response = await fetch(url.toString(), {
@@ -188,7 +188,7 @@ class GASClient {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', option);
-      url.searchParams.append('idToken', idToken);
+      url.searchParams.append('id_token', idToken);
       url.searchParams.append('timestamp', timestamp.toString());
 
       const response = await fetch(url.toString(), {
@@ -223,7 +223,7 @@ class GASClient {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'image');
-      url.searchParams.append('idToken', idToken);
+      url.searchParams.append('id_token', idToken);
       url.searchParams.append('id', targetPath);
       url.searchParams.append('timestamp', timestamp.toString());
 
@@ -252,7 +252,7 @@ class GASClient {
     try {
       const url = new URL(this.gasUrl);
       url.searchParams.append('option', 'all-image');
-      url.searchParams.append('idToken', idToken);
+      url.searchParams.append('id_token', idToken);
       url.searchParams.append('timestamp', timestamp.toString());
 
       const response = await fetch(url.toString(), {
