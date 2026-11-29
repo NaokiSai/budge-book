@@ -39,7 +39,7 @@ export const BottomNavigation = (props: BottomNavigationProps) => {
     if (pathname === '/analytics') return 1;
     if (pathname === '/add') return 2;
     if (pathname === '/reimburse') return 3;
-    if (pathname === '/paymethod') return 4;
+    if (pathname === '/yearly-expenses') return 4;
     return 0;
   }, []);
 
@@ -49,7 +49,7 @@ export const BottomNavigation = (props: BottomNavigationProps) => {
 
   const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     // ナビゲーションは素直に画面遷移だけに専念させる
-    const paths = ['/home', '/analytics', '/add', '/reimburse', '/paymethod'];
+    const paths = ['/home', '/analytics', '/add', '/reimburse', '/yearly-expenses'];
     navigate(paths[newValue] || '/home');
   };
 
@@ -59,19 +59,6 @@ export const BottomNavigation = (props: BottomNavigationProps) => {
         <StyledBottomNavigation
           value={value}
           onChange={handleChange}
-          sx={{
-            overflow: 'visible',
-            backgroundColor: BASE_COLOR.LIGHTER_GRAY,
-            height: 64,
-            '& .MuiBottomNavigationAction-root': {
-              minWidth: 'auto',
-              p: '3px 0',
-              fontSize: '0.65rem',
-              '&.Mui-selected': {
-                fontSize: '0.65rem',
-              },
-            },
-          }}
         >
           <BottomNavigationAction
             disabled={loadingCtx}

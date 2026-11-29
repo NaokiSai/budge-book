@@ -44,6 +44,22 @@ export type FetchAllImagesResponse = {
   httpCode: number;
 };
 
+export type YearlySummaryResponse = {
+  status: 'success' | 'error';
+  message: string;
+  data?: {
+    year: number;
+    months: {
+      month: number;
+      categories: {
+        categoryId: string;
+        amount: number;
+      }[];
+    }[];
+  };
+  httpCode?: number;
+};
+
 export type GranularityLevel = 'summary' | 'detail' | 'full';
 
 export type DataEntry = {
@@ -175,6 +191,30 @@ class GASClient {
       return { status: 'error', message: String(error), httpCode: 0 };
     }
   }
+
+  async fetchYearlySummary(idToken: string, year: number, timestamp: number): Promise<YearlySummaryResponse> {
+    try {
+      const url = new URL(this.gasUrl);
+      url.searchParams.append('option', 'yearly-summary');
+      url.searchParams.append('id_token', idToken);
+      url.searchParams.append('year', year.toString());
+      url.searchParams.append('timestamp', timestamp.toString());
+
+      const response = await fetch(url.toString(), {
+        method: 'GET',
+        mode: 'cors',
+        redirect: 'follow',
+      });
+
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+
+      return await response.json();
+    } catch (error) {
+      console.error('🔴 年次集計取得エラー:', error);
+      return { status: 'error', message: String(error), httpCode: 0 };
+    }
+  }
+
   /**
    * データを保存（データセット）
    * POSTリクエストもリダイレクト追跡を必須とする

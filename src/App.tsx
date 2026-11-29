@@ -9,8 +9,9 @@ const Login = lazy(() => import('@pages/Login'));
 const Home = lazy(() => import('@pages/Home'));
 const Add = lazy(() => import('@pages/Add'));
 const Analytics = lazy(() => import('@pages/Analytics'));
-const Paymethod = lazy(() => import('@pages/Paymethod'));
+// const Paymethod = lazy(() => import('@pages/Paymethod'));
 const Reimburse = lazy(() => import('@pages/Reimburse'));
+const YearlyExpenses = lazy(() => import('@pages/YearlyExpenses'));
 
 /**
  * ログイン状態をチェックし、未認証なら /login へリダイレクトするガードコンポーネント
@@ -51,7 +52,7 @@ function App() {
               <Route path="/analytics" element={<Analytics />} />
               <Route path="/add" element={<Add />} />
               <Route path="/reimburse" element={<Reimburse />} />
-              <Route path="/paymethod" element={<Paymethod />} />
+              <Route path="/yearly-expenses" element={<YearlyExpenses />} />
             </Route>
           </Route>
         </Routes>
